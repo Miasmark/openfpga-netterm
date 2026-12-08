@@ -1,7 +1,7 @@
 # NetTerm for the Analogue Pocket
 
 A **serial terminal** core: ANSI / VT100 on an 80 x 24 screen, over a 3.3 V
-serial line on the **link port** or the **cartridge slot**. Type on a USB
+serial line on the **link port** or the **cartridge slot**[WIP, not yet proven]. Type on a USB
 keyboard in the Dock, or on the **on-screen keyboard** with the Pocket's own
 buttons.
 
@@ -40,7 +40,7 @@ ground; leave the power pins unconnected):
 
 The link port is the easy one undocked (a cut link cable); in the Dock the
 link port is covered, so use the cartridge slot (a breakout cartridge, or the
-FujiNet Pocket cartridge, `fujinet-hardware-analogue-pocket`).
+FujiNet Pocket cartridge, `fujinet-hardware-analogue-pocket`[WIP]).
 
 ## Install
 
