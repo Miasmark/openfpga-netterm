@@ -1,7 +1,7 @@
 # NetTerm for the Analogue Pocket
 
 A **serial terminal** core: ANSI / VT100 on an 80 x 24 screen, over a 3.3 V
-serial line on the **link port** or the **cartridge slot**[WIP, not yet proven]. Type on a USB
+serial line on the **link port** or the **cartridge slot**. Type on a USB
 keyboard in the Dock, or on the **on-screen keyboard** with the Pocket's own
 buttons.
 
@@ -14,8 +14,10 @@ back through a serial loopback, and the on-screen keyboard open.)*
 keyboard, the on-screen keyboard, the menu, local echo; the serial line on the
 link port, both ways, with a PC terminal (pySerial's miniterm) through a 3.3 V
 USB-serial adapter; and Mode FujiNet Modem through fujinet-pc on that line,
-dialling a Telnet BBS (2026-11-21). The cartridge slot's serial line is not
-yet tried.
+dialling a Telnet BBS (2026-11-21). The cartridge slot works the same way:
+0.5.0 in Mode FujiNet Modem dialled a BBS from its BBS list and got
+`CONNECT`, through a GBA cartridge breakout board and an FT2232H to
+fujinet-pc (2026-12-24).
 
 ## What it talks to
 
