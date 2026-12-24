@@ -44,6 +44,56 @@ The link port is the easy one undocked (a cut link cable); in the Dock the
 link port is covered, so use the cartridge slot (a breakout cartridge, or the
 FujiNet Pocket cartridge, `fujinet-hardware-analogue-pocket`[WIP]).
 
+### Making a cartridge-slot adapter
+
+What works on a Pocket (2026-12-24). It needs:
+
+- A **GBA cartridge breakout board** that brings out pins 5, 31 and 32. The contacts, and any parts
+  on the board, face the Pocket's back.
+- A **USB serial adapter with 3.3 V logic**: an FT2232H was used (and an FT232H on the link port). Not
+  a 5 V one, and not RS-232 (+-12 V).
+- **Two resistors:** about 330 ohm for pin 5, 330 ohm to 1 k for pin 31.
+- A **multimeter**.
+
+**Wiring:**
+
+| Slot pin | GBA name | Game Boy name | To the adapter |
+|---|---|---|---|
+| 5 | /CS | /CS | **RX**, through the resistor (the Pocket sends) |
+| 31 | /REQ (IRQ) | VIN | **TX**, through the resistor (the Pocket receives) |
+| 32 | GND | GND | **GND** |
+| 1 | VCC | VCC | nothing: the adapter is powered by USB |
+
+- **Easy mistakes:** pin 30 (/CS2, or /RST) is right beside pin 31, and /CS2 is not /CS.
+- **On an FT2232H or FT232H:** TX is the channel's pin 0 and RX its pin 1 (AD0 and AD1; on an
+  FT2232H's channel B, BD0 and BD1).
+
+**Check first:**
+
+1. **The voltage switch.** The slot has a switch at one end that a GB or GBC cartridge presses, and
+   that puts the slot at 5 V. The adapter must not touch it. If you make your own board or shell, keep
+   the corner on that side GBA-shaped, clear for 10 mm above the contact tab (measured on a Pocket).
+2. **Pin numbers.** With the Pocket off, pin 32 has continuity to the Pocket's ground (the link port's
+   metal shell). With the core running, pin 1 reads 3.3 V. If it reads 5 V, stop: the switch is
+   pressed.
+
+**Power order.** The adapter's TX idles high and would feed an unpowered Pocket through pin 31. Start
+the core first and then plug in the adapter's USB; unplug the USB before turning the Pocket off.
+
+**Test it in this order**, with Port set to Cartridge and Speed to 115200:
+
+1. **Loopback, no adapter:** one resistor (330 ohm to 1 k) from pin 5 to pin 31, Mode Serial. What
+   you type comes back, and the line check's `T`, `R` and `S` count up together.
+2. **A PC terminal:** take the loopback resistor off, wire the adapter and open its port at 115,200
+   8N1 (pySerial: `python -m serial.tools.miniterm COM9 115200`). Type both ways. The line check's
+   `C` reads 1 at rest.
+3. **A FujiNet:** close the terminal, start fujinet-pc's RS232 build on that port (`fnconfig.ini`:
+   `[BOIP] enabled=0`, and `[Serial] port=` and `baud=115200`), and set Mode to FujiNet Modem. Dial
+   with `ATDT host:port` or from the BBS list; expect `CONNECT`.
+
+On Windows, fujinet-pc needs the long form of a port above COM9: `port=\\.\COM11`. Plain `COM11`
+fails with `Failed to open serial port, error: 2`.
+
 ## Install
 
 1. Download the latest development build:
